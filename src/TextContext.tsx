@@ -1,0 +1,43 @@
+import React, { ReactNode, createContext, useContext, useState } from 'react';
+import en from './locales/en.json';
+import fr from './locales/fr.json';
+
+type Translations = typeof fr;
+
+const languages: Record<string, Translations> = { fr, en };
+
+interface TextContextType {
+  textes: Translations;
+  switchLang: (newLang: keyof typeof languages) => void;
+  lang: keyof typeof languages;
+}
+
+const TextContext = createContext<TextContextType | undefined>(undefined);
+
+export const useTextes = () => {
+  const context = useContext(TextContext);
+  if (!context) {
+    throw new Error('useTextes must be used inside <TextProvider>');
+  }
+  return context;
+};
+
+interface TextProviderProps {
+  children: ReactNode;
+}
+
+export const TextProvider = ({ children }: TextProviderProps) => {
+  const [lang, setLang] = useState<keyof typeof languages>('fr');
+
+  const switchLang = (newLang: keyof typeof languages) => {
+    if (languages[newLang]) setLang(newLang);
+  };
+
+  const textes = languages[lang];
+
+  return (
+    <TextContext.Provider value={{ textes, switchLang, lang }}>
+      {children}
+    </TextContext.Provider>
+  );
+};

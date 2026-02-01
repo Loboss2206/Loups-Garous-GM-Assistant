@@ -1,0 +1,203 @@
+{
+    "errors": {
+        "atLeast1Werewolf": "You cannot start a game without a werewolf!",
+        "atLeast3Players": "A game must have at least 3 players!",
+        "allPlayersMustHaveRoles": "All players must have a role!",
+        "allPlayersMustHaveNames": "All players must have a name!",
+        "somePlayersHaveSameName": "Two or more players have the same name, please differentiate them!",
+        "notGoodNumberOfRoles": "The number of roles does not match the number of players"
+    },
+    "common": {
+        "validateButton": "Validate",
+        "nextButton": "Next",
+        "restartButton": "Restart Game",
+        "nextIsMayor": "Skip to Mayor vote",
+        "nextIsVillageVote": "Skip to Village vote",
+        "confirm": "Confirm",
+        "cancel": "Cancel",
+        "noDeaths": "No deaths",
+        "mayor": "Mayor",
+        "village_won": "The Villagers win",
+        "werewolves_won": "The Werewolves win",
+        "draw": "Draw, everyone is dead",
+        "reveal_players": "Here are the roles each player had during the game",
+        "restartChrono": "Reset timer",
+        "numberOfRolesNeededInPool": "Total roles required in the pool: ",
+        "numberOfRolesForPlayers": "roles, one for each player",
+        "configPage": {
+            "alertTextReset": "Reset configuration? This will remove all players and the role pool.",
+            "alertTextStart": "Start the game? Make sure all players are registered with the correct role and in the correct seating order.",
+            "header1": "Werewolves of Miller's Hollow — Game Master Assistant",
+            "header2": "Create players, assign roles, follow the day/night cycle, and follow the GM checklist to run the game without errors.",
+            "resetButton": "Reset Configuration",
+            "startButton": "Start Game",
+            "footer": "Designed for fast Game Master assistance — add roles and rules according to your preferences."
+        },
+        "gamePage": {
+            "day": "Day",
+            "night": "Night",
+            "nextPhase": "Next Phase",
+            "reminderUseCaseApp": "Developed to provide assistance to Game Masters"
+        },
+        "events": {
+            "title": "Event Log",
+            "noEvents": "No events yet."
+        },
+        "rolespool": {
+            "title": "Role Pool",
+            "description": "Add roles to the pool by clicking on them. Ensure the total number of roles matches the number of players.",
+            "addRoles": "Add roles",
+            "selectedRoles": "roles added",
+            "needed": "minimum",
+            "missingRoles": "Missing roles",
+            "tooManyRoles": "Too many roles",
+            "textAlert1": "Maximum number of",
+            "textAlert2": "reached",
+            "textAlert3": "2 villagers added to satisfy the Thief's requirements",
+            "village": "Village",
+            "werewolves": "Werewolves",
+            "others": "Others",
+            "clear": "Clear",
+            "loadPreset": "Classic Setup"
+        },
+        "playersManager": {
+            "title": "Player Management",
+            "description": "Add players in table order. Once the role pool is full, assign roles manually or randomly. You can also swap player seats to adjust the order if needed.",
+            "players": "Players",
+            "seat": "Seat",
+            "playerName": "Player Name",
+            "noRole": "No role",
+            "remove": "Remove",
+            "addPlayer": "Add player",
+            "randomizeRoles": "Distribute roles",
+            "swap": "Swap"
+        },
+        "optionsManager": {
+            "title": "Game Options",
+            "description": "Customize the game rules by modifying the options below according to your preferences.",
+            "newVoteWhenMayorDead": {
+                "title": "Trigger a new vote when the Mayor dies",
+                "description": "If disabled: A new Mayor is chosen directly by the old Mayor before their death."
+            },
+            "witchCanUse2PotionSameNight": {
+                "title": "The Witch can use both potions in the same night",
+                "description": "If disabled: She can use a maximum of one potion per night."
+            },
+            "villageCanVoteNobody": {
+                "title": "The Village can vote for nobody on certain rounds.",
+                "description": "If disabled: A death is mandatory for every village vote."
+            }
+        }
+    },
+    "day_reveal": {
+        "title": "The sun rises",
+        "description": "The village wakes up. Announce the victim(s) of the night and reveal their roles. If a victim is in a couple, their partner dies immediately of heartbreak."
+    },
+    "vote_reveal": {
+        "title": "Vote Result",
+        "description": "The village has decided. Reveal the role of the eliminated person. If they were in a couple, the other member dies as well."
+    },
+    "hunter_reveal": {
+        "title": "The Hunter takes a victim down",
+        "description": "The Hunter has chosen their victim. If this new victim causes other deaths, announce them immediately."
+    },
+    "night": {
+        "title": "Night falls",
+        "description": "The village falls asleep, all players close their eyes. You must wake up the roles in order so they can act, then send them back to sleep."
+    },
+    "little_discussion": {
+        "title": "Discussion starts",
+        "description": "Short debate phase. Players exchange their first impressions before the Mayor election."
+    },
+    "discussion": {
+        "title": "Final discussion before the vote",
+        "description": "Players can debate recent events and defend their choices. They must avoid revealing secret roles and prepare for the upcoming vote."
+    },
+    "mayor": {
+        "title": "Mayor Election",
+        "description": "Volunteers present themselves. After a quick debate, the village elects its Mayor. Their vote counts as double in case of a tie.",
+        "textEvent1": "The new Mayor is",
+        "newMayor": {
+            "title": "Vote for a new Mayor",
+            "description": "A vote is launched to elect a new Mayor. Everyone can present themselves and explain their motivations.",
+            "titleNoVote": "The Mayor is dead",
+            "descriptionNoVote": "The Mayor must designate a successor before leaving the game."
+        }
+    },
+    "vote": {
+        "title": "Village Vote",
+        "description": "Players vote to choose a suspect to eliminate. Votes are counted and the chosen player is announced. It is possible to vote to kill nobody.",
+        "doNothing": "Vote for nobody",
+        "textEvent1": "The village decided to kill nobody this round",
+        "textEvent2": "The village decided to kill"
+    },
+    "cupid": {
+        "role_name": "Cupid",
+        "title": "Cupid wakes up",
+        "description": "Cupid designates two players who will be linked until the end of the game.",
+        "textEvent1": "chose the 2 Lovers"
+    },
+    "hunter": {
+        "role_name": "Hunter",
+        "title": "The Hunter fires his last shot",
+        "description": "The Hunter is dead; he immediately designates a player to take with him to the grave before dying.",
+        "textEvent1": "The Hunter takes",
+        "textEvent2": "to the grave"
+    },
+    "little_girl": {
+        "role_name": "Little Girl"
+    },
+    "lovers": {
+        "title": "The Lovers find each other",
+        "description": "The Game Master touches the heads of the two Lovers to wake them up. They open their eyes and recognize each other. If one of them is a Werewolf, they can show their teeth.",
+        "textEvent1": "committed suicide out of heartbreak for their lover",
+        "won": "The Lovers win"
+    },
+    "seer": {
+        "role_name": "Seer",
+        "title": "The Seer wakes up",
+        "description": "The Seer chooses a player and the Game Master discreetly shows them their card.",
+        "doNothing": "Do nothing",
+        "textEvent1": "The",
+        "textEvent2": "decided not to look at anyone tonight",
+        "textEvent3": "looked at"
+    },
+    "thief": {
+        "role_name": "Thief",
+        "title": "The Thief enters the stage",
+        "description": "The Thief can choose their new role from the two remaining cards or stay a Simple Villager if they wish. Rule: If there are two Werewolves, he is forced to take one.",
+        "doNothing": "Do nothing (become Simple Villager)",
+        "textEvent1": "The Thief",
+        "textEvent2": "decided to do nothing and thus becomes a Simple Villager",
+        "textEvent3": "stole the role",
+        "info": "+ 2 additional roles for the Thief's choice (these 2 unassigned cards will be placed in the center of the table)"
+    },
+    "villager": {
+        "role_name": "Simple Villager"
+    },
+    "werewolves": {
+        "role_name": "Werewolf",
+        "title": "The Werewolves choose their victim",
+        "description": "The Werewolves silently choose a victim. The Little Girl can wake up during this phase if she is in the game.",
+        "doNothing": "Kill nobody",
+        "textEvent1": "The Werewolves decided to kill",
+        "textEvent2": "The Werewolves decided to kill nobody tonight"
+    },
+    "witch": {
+        "role_name": "Witch",
+        "title": "The Witch can act",
+        "description": "The Witch discovers the potential victim. She can use her Potion of Life to save and/or her Potion of Poison to eliminate a player.",
+        "doNothing": "Do not use",
+        "textEvent1": "The",
+        "textEvent2": "saved",
+        "textEvent3": "killed",
+        "healPotion": "Potion of Life",
+        "poisonPotion": "Potion of Poison",
+        "save": "Save",
+        "dontSave": "Don't save",
+        "nobodyToSave": "No one to save this round",
+        "noHealPotion": "No more Potion of Life for the Witch",
+        "noPoisonPotion": "No more Potion of Poison for the Witch",
+        "onePotionPerNight": "The Witch can only use one potion per night"
+    }
+}

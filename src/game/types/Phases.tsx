@@ -1,0 +1,15 @@
+export enum Phases {
+    NIGHT = 'night',
+    THIEF = 'thief',
+    CUPID = 'cupid',
+    LOVERS = 'lovers',
+    SEER = 'seer',
+    WEREWOLVES = 'werewolves',
+    WITCH = 'witch',
+    DAY_REVEAL = 'day_reveal',
+    LITTLE_DISCUSSION = 'little_discussion',
+    MAYOR = 'mayor',
+    DISCUSSION = 'discussion',
+    VOTE = 'vote',
+    VOTE_REVEAL = 'vote_reveal',
+}

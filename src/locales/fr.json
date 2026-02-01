@@ -1,0 +1,203 @@
+{
+  "errors": {
+    "atLeast1Werewolf": "On ne peut pas lancer une partie sans loup-garou !",
+    "atLeast3Players": "Une partie doit contenir 3 joueurs au minimum !",
+    "allPlayersMustHaveRoles": "Tous les joueurs doivent avoir un rôle !",
+    "allPlayersMustHaveNames": "Tous les joueurs doivent avoir un nom !",
+    "somePlayersHaveSameName": "Deux joueurs ou plus ont le même nom, veuillez les différencier !",
+    "notGoodNumberOfRoles": "Le nombre de rôles n'est pas adapté au nombre de joueurs"
+  },
+  "common": {
+    "validateButton": "Valider",
+    "nextButton": "Passer à la suite",
+    "restartButton": "Refaire une partie",
+    "nextIsMayor": "Passer directement au vote du maire",
+    "nextIsVillageVote": "Passer directement au vote du village",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "noDeaths": "Aucun mort",
+    "mayor": "Maire",
+    "village_won": "Les Villageois gagnent",
+    "werewolves_won": "Les Loups-Garous gagnent",
+    "draw": "Egalité, tout le monde est mort",
+    "reveal_players": "Voici les rôles qu'avaient chaque joueur durant la partie",
+    "restartChrono": "Relancer le compteur",
+    "numberOfRolesNeededInPool": "Nombre de rôles total requis dans la réserve : ",
+    "numberOfRolesForPlayers": "rôles, un pour chaque joueur",
+    "configPage": {
+      "alertTextReset": "Réinitialiser la configuration ? Cela va enlever tous les joueurs et la reserve de rôles.",
+      "alertTextStart": "Commencer la partie ? Assurez-vous que tous les joueurs sont enregistrés avec le bon rôle et dans le bon ordre de siège.",
+      "header1": "Les Loups-Garous de Thiercelieux — Assistant pour le meneur de jeu",
+      "header2": "Créez les joueurs, attribuez les rôles, suivez le cycle jour/nuit et respectez la liste de contrôle du MJ pour faire tourner la partie sans erreurs.",
+      "resetButton": "Réinitialiser Configuration",
+      "startButton": "Commencer la partie",
+      "footer": "Conçu pour une assistance rapide du meneur de jeu — ajoutez des rôles et des règles selon vos préférences."
+    },
+    "gamePage": {
+      "day": "Jour",
+      "night": "Nuit",
+      "nextPhase": "Passer à la phase suivante",
+      "reminderUseCaseApp": "Développé pour apporter une assistance aux Maîtres du jeu"
+    },
+    "events": {
+      "title": "Journal d'événements",
+      "noEvents": "Pas d'événements pour l'instant."
+    },
+    "rolespool": {
+      "title": "Réserve de rôles",
+      "description": "Ajoutez dans la réserve les rôles que vous souhaitez inclure dans la partie en cliquant dessus. Faites attention à ce que le nombre total de rôles corresponde au nombre de joueurs.",
+      "addRoles": "Ajouter des rôles",
+      "selectedRoles": "rôles ajoutés",
+      "needed": "minimum",
+      "missingRoles": "Rôles manquants",
+      "tooManyRoles": "Trop de rôles",
+      "textAlert1": "Nombre de",
+      "textAlert2": "maximum atteint",
+      "textAlert3": "2 villageois ajoutés pour satisfaire les besoins du rôle du voleur",
+      "village": "Village",
+      "werewolves": "Loups-Garous",
+      "others": "Autres",
+      "clear": "Effacer",
+      "loadPreset": "Configuration classique"
+    },
+    "playersManager": {
+      "title": "Gestion des joueurs",
+      "description": "Ajoutez les joueurs participant à la partie dans l'ordre de la table. Une fois la réserve de rôles remplie, attribuez-leur des rôles à la main ou en distribuant aléatoirement. Vous pouvez également échanger les places des joueurs pour ajuster l'ordre des sièges si besoin.",
+      "players": "Joueurs",
+      "seat": "Siège",
+      "playerName": "Nom du joueur",
+      "noRole": "Aucun rôle",
+      "remove": "Supprimer",
+      "addPlayer": "Ajouter un joueur",
+      "randomizeRoles": "Distribuer les rôles",
+      "swap": "Échanger"
+    },
+    "optionsManager": {
+      "title": "Gestion des options de la partie",
+      "description": "Personnalisez les règles de la partie en modifiant les options ci-dessous selon vos préférences.",
+      "newVoteWhenMayorDead": {
+        "title": "Déclencher un nouveau vote quand le maire meurt",
+        "description": "Si désactivé : Un nouveau maire est choisi directement par l'ancien maire avant sa mort."
+      },
+      "witchCanUse2PotionSameNight": {
+        "title": "La sorcière peut utiliser ses deux potions la même nuit",
+        "description": "Si désactivé : elle ne peut utiliser qu’une seule potion par nuit maximum."
+      },
+      "villageCanVoteNobody": {
+        "title": "Le village peut ne voter personne à certains tours.",
+        "description": "Si désactivé : un mort est obligatoire à chaque vote du village."
+      }
+    }
+  },
+  "day_reveal": {
+    "title": "Le soleil se lève",
+    "description": "Le village se réveille. Annoncez la ou les victimes de la nuit et révélez leurs rôles. Si une victime est en couple, son partenaire meurt immédiatement de chagrin."
+  },
+  "vote_reveal": {
+    "title": "Résultat du vote",
+    "description": "Le village a tranché. Révélez le rôle de la personne éliminée. Si elle était en couple, l'autre membre meurt aussi."
+  },
+  "hunter_reveal": {
+    "title": "Le Chasseur emporte sa victime",
+    "description": "Le Chasseur a choisi sa victime. Si cette nouvelle victime entraîne d'autres morts, annoncez-les immédiatement."
+  },
+  "night": {
+    "title": "La nuit tombe",
+    "description": "Le village s'endort, tous les joueurs ferment les yeux. Il va falloir réveiller les rôles dans l'ordre pour qu'ils puissent agir et les rendormir ensuite."
+  },
+  "little_discussion": {
+    "title": "Début de la discussion",
+    "description": "Courte phase de débat. Les joueurs échangent leurs premières impressions avant l'élection du Maire"
+  },
+  "discussion": {
+    "title": "Dernière discussion avant le vote",
+    "description": "Les joueurs peuvent débattre des événements récents et défendre leurs choix. Ils doivent éviter de révéler les rôles secrets et se préparer pour le vote à venir."
+  },
+  "mayor": {
+    "title": "Élection du Maire",
+    "description": "Les volontaires se présentent. Après un débat rapide, le village élit son Maire. Son vote compte double en cas d'égalité.",
+    "textEvent1": "Le nouveau maire est",
+    "newMayor": {
+      "title": "Votez pour un nouveau maire",
+      "description": "Un vote est lancé pour élire un nouveau maire. Chacun peut se présenter et expliquer ses motivations.",
+      "titleNoVote": "Le maire est mort",
+      "descriptionNoVote": "Le maire doit désigner son successeur avant de quitter le jeu."
+    }
+  },
+  "vote": {
+    "title": "Vote du village",
+    "description": "Les joueurs votent pour choisir un suspect à éliminer. Les votes sont comptés et le joueur choisi est annoncé. Il est possible de voter pour ne tuer personne.",
+    "doNothing": "Ne voter personne",
+    "textEvent1": "Le village a décidé de ne tuer personne ce tour-ci",
+    "textEvent2": "Le village a décidé de tuer"
+  },
+  "cupid": {
+    "role_name": "Cupidon",
+    "title": "Cupidon se réveille",
+    "description": "Cupidon désigne deux joueurs qui vont être liés jusqu'à la fin de la partie.",
+    "textEvent1": "a choisi les 2 amoureux"
+  },
+  "hunter": {
+    "role_name": "Chasseur",
+    "title": "Le Chasseur tire sa dernière balle",
+    "description": "Le Chasseur est mort, il désigne immédiatement un joueur à amener avec lui dans la tombe avant de mourir.",
+    "textEvent1": "Le chasseur emporte",
+    "textEvent2": "dans sa tombe"
+  },
+  "little_girl": {
+    "role_name": "Petite fille"
+  },
+  "lovers": {
+    "title": "Les Amoureux se découvrent",
+    "description": "Le meneur de jeu touche la tête des deux Amoureux pour les réveiller. Ils ouvrent les yeux et se reconnaissent. Si l'un d'eux est un Loup-Garou, il peut montrer les dents.",
+    "textEvent1": "s'est suicidé par chagrin d'amour pour son amoureux",
+    "won": "Les Amoureux gagnent"
+  },
+  "seer": {
+    "role_name": "Voyante",
+    "title": "La Voyante se réveille",
+    "description": "La Voyante choisit un joueur et le maître du jeu lui montre sa carte en étant discret.",
+    "doNothing": "Ne rien faire",
+    "textEvent1": "La",
+    "textEvent2": "a décidé de ne regarder personne cette nuit",
+    "textEvent3": "a regardé"
+  },
+  "thief": {
+    "role_name": "Voleur",
+    "title": "Le Voleur entre en scène",
+    "description": "Le Voleur peut choisir son nouveau rôle parmi les deux cartes restantes ou rester Simple Villageois s'il le désire. Règle : S'il y a deux Loups-Garous, il est obligé d'en prendre un.",
+    "doNothing": "Ne rien faire (devenir Simple Villageois)",
+    "textEvent1": "Le Voleur",
+    "textEvent2": "a décidé de ne rien faire et devient ainsi Simple Villageois",
+    "textEvent3": "a volé le rôle",
+    "info": "+ 2 rôles supplémentaires pour le choix du voleur (ces 2 cartes non-distribuées seront mises au milieu de la table)"
+  },
+  "villager": {
+    "role_name": "Simple-Villageois"
+  },
+  "werewolves": {
+    "role_name": "Loup-Garou",
+    "title": "Les Loups-Garous choisissent leur victime",
+    "description": "Les Loups-Garous choisissent silencieusement une victime. La Petite fille peut se réveiller pendant cette phase si elle est dans la partie.",
+    "doNothing": "Ne tuer personne",
+    "textEvent1": "Les Loups-Garous ont décidé de tuer",
+    "textEvent2": "Les Loups-Garous ont décidé de ne tuer personne cette nuit"
+  },
+  "witch": {
+    "role_name": "Sorcière",
+    "title": "La Sorcière peut agir",
+    "description": "La Sorcière découvre la victime potentielle. Elle peut utiliser sa potion de Vie pour sauver et/ou sa potion de Poison pour éliminer un joueur.",
+    "doNothing": "Ne pas utiliser",
+    "textEvent1": "La",
+    "textEvent2": "a sauvé",
+    "textEvent3": "a tué",
+    "healPotion": "Potion de Vie",
+    "poisonPotion": "Potion de Poison",
+    "save": "Sauver",
+    "dontSave": "Ne pas sauver",
+    "nobodyToSave": "Personne à sauver ce tour-ci",
+    "noHealPotion": "Plus de Potion de Vie pour la sorcière",
+    "noPoisonPotion": "Plus de Potion de Poison pour la sorcière",
+    "onePotionPerNight": "La Sorcière ne peut utiliser qu'une potion par nuit"
+  }
+}

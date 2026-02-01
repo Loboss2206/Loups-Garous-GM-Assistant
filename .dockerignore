@@ -1,0 +1,34 @@
+# Dependency and build directories
+node_modules/
+dist/
+.cache/
+
+# IDE and OS specific files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Git configuration
+.git/
+.gitignore
+
+# Testing and Quality tools
+cypress/
+cypress.config.js
+eslint.config.ts
+.eslintrc.json
+
+# Docker and CI/CD
+Dockerfile
+.dockerignore
+.github/
+
+# Server-specific Nginx data (SSL Certificates)
+nginx/data/certbot/
+
+# Documentation
+README.md
+LICENSE
+
+# Environment and Secret files (Security)
+.env*
