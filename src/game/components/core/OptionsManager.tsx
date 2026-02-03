@@ -22,10 +22,10 @@ function OptionsManager({ options, setOptions }: OptionsManagerProps) {
     }
   }, [OPTIONS_DEFINITIONS, options, setOptions]);
 
-  function toggleOption(optionId) {
+  function toggleOption(optionId, enabled: boolean) {
     setOptions(prev =>
       prev.map(o =>
-        o.id === optionId ? { ...o, enabled: !o.enabled } : o
+        o.id === optionId ? { ...o, enabled: enabled } : o
       )
     );
   }
@@ -61,9 +61,9 @@ function OptionsManager({ options, setOptions }: OptionsManagerProps) {
                       'px-2 py-1 rounded font-semibold ' +
                       (isEnabled
                         ? 'bg-green-300 text-black'
-                        : 'bg-gray-300 text-gray-600')
+                        : 'bg-gray-300 text-gray-600 hover:bg-green-200')
                     }
-                    onClick={() => toggleOption(opt.id)}
+                    onClick={() => toggleOption(opt.id, true)}
                   >
                     ON
                   </button>
@@ -72,9 +72,9 @@ function OptionsManager({ options, setOptions }: OptionsManagerProps) {
                     'px-2 py-1 rounded font-semibold ' +
                     (!isEnabled
                       ? 'bg-red-300 text-black'
-                      : 'bg-gray-300 text-gray-600')
+                      : 'bg-gray-300 text-gray-600 hover:bg-red-200')
                   }
-                    onClick={() => toggleOption(opt.id)}
+                    onClick={() => toggleOption(opt.id, false)}
                   >
                     OFF
                   </button>

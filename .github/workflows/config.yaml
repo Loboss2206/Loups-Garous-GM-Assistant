@@ -12,10 +12,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  changes:
+  check-changes:
     runs-on: ubuntu-24.04
     outputs:
       src: ${{ steps.filter.outputs.src }}
+      cypress: ${{ steps.filter.outputs.cypress }}
     steps:
       - uses: actions/checkout@v4
       - uses: dorny/paths-filter@v3
@@ -24,9 +25,13 @@ jobs:
           filters: |
             src:
               - 'src/**'
+            cypress:
+              - 'cypress/**'
 
   cypress-run:
     runs-on: ubuntu-24.04
+    needs: changes
+    if: needs.changes.outputs.src == 'true' || needs.changes.outputs.cypress == 'true'
     steps:
       - uses: actions/checkout@v4
       - name: Run Cypress Tests

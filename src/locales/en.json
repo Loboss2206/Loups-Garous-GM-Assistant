@@ -22,7 +22,7 @@
         "draw": "Draw, everyone is dead",
         "reveal_players": "Here are the roles each player had during the game",
         "restartChrono": "Reset timer",
-        "numberOfRolesNeededInPool": "Total roles required in the pool: ",
+        "numberOfRolesNeededInPool": "Total roles minimum required in the pool: ",
         "numberOfRolesForPlayers": "roles, one for each player",
         "configPage": {
             "alertTextReset": "Reset configuration? This will remove all players and the role pool.",
@@ -54,6 +54,7 @@
             "textAlert1": "Maximum number of",
             "textAlert2": "reached",
             "textAlert3": "2 villagers added to satisfy the Thief's requirements",
+            "textAlert4": "At least 3 players are required for a valid setup",
             "village": "Village",
             "werewolves": "Werewolves",
             "others": "Others",
@@ -69,8 +70,7 @@
             "noRole": "No role",
             "remove": "Remove",
             "addPlayer": "Add player",
-            "randomizeRoles": "Distribute roles",
-            "swap": "Swap"
+            "randomizeRoles": "Distribute roles"
         },
         "optionsManager": {
             "title": "Game Options",

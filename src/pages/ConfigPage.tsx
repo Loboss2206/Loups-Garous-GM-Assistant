@@ -206,8 +206,9 @@ function ConfigPage() {
           <PlayersManager players={players} setPlayers={setPlayers} rolesPool={rolesPool} />
           <OptionsManager options={options} setOptions={setOptions}></OptionsManager>
 
-          <button className='px-3 py-1 mr-2 border rounded-md bg-red-600 text-white' onClick={resetGame}>{textes.common.configPage.resetButton}</button>
-          <button className='px-3 py-1 mt-2 border rounded-md bg-green-600 text-white' onClick={startGame}>{textes.common.configPage.startButton}</button>
+
+          <button className='px-2 py-1 mr-2 bg-red-600 text-white rounded hover:bg-red-800 transition-colors' onClick={resetGame}>{textes.common.configPage.resetButton}</button>
+          <button className='px-2 py-1 mr-2 bg-green-600 text-white rounded hover:bg-green-800 transition-colors' onClick={startGame}>{textes.common.configPage.startButton}</button>
         </div>
       </div>
 

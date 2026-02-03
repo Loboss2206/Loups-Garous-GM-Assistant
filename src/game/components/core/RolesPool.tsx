@@ -147,6 +147,12 @@ function RolesPoolComponent({ rolesPool, setRolesPool, setAlert, players, setPla
         case 0:
         case 1:
         case 2:
+          setAlert({
+            message: textes.common.rolespool.textAlert4,
+            type: 'warning',
+            duration: 3000,
+            onClose: () => setAlert(undefined)
+          });
           break;
 
         case 3:
@@ -369,12 +375,11 @@ function RolesPoolComponent({ rolesPool, setRolesPool, setAlert, players, setPla
       </div>
 
       <div className='flex gap-2 mt-4'>
-        <button className='px-3 py-1 border rounded-md bg-red-600 text-white' onClick={clearRolesPool}>{textes.common.rolespool.clear}</button>
-        <button className='px-3 py-1 border rounded-md bg-blue-600 text-white' onClick={fillWithClassicPreset}>{textes.common.rolespool.loadPreset}</button>
+        <button className='px-2 py-1 bg-red-600 text-white rounded hover:bg-red-800 transition-colors' onClick={clearRolesPool}>{textes.common.rolespool.clear}</button>
+        <button className='px-2 py-1 bg-blue-600 text-white rounded hover:bg-blue-800 transition-colors' onClick={fillWithClassicPreset}>{textes.common.rolespool.loadPreset}</button>
       </div>
     </div >
   );
 }
 
 export default forwardRef(RolesPoolComponent);
-

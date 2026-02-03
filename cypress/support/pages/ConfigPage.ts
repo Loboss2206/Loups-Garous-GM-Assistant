@@ -17,16 +17,12 @@ class ConfigPage {
         cy.contains('button', roleName).click();
     }
 
-    nextButton() {
-        return cy.get('#root button.bg-green-600.rounded');
-    }
-
     startGameButton() {
-        return cy.get('#root button.border.bg-green-600');
+        return cy.contains('#root button', 'Commencer la partie');
     }
 
     confirmButton() {
-        return cy.get('#root div.justify-end button.rounded.text-white');
+        return cy.contains('button', 'Confirmer');
     }
 
     addPlayer(name: string) {
@@ -47,10 +43,9 @@ class ConfigPage {
 
     changeOption(index: number, toEnable: boolean) {
         if (toEnable) {
-            return cy.get(`#root div:nth-child(${index}) > div:nth-child(2) > button.bg-gray-300`).click();
-        }
-        else {
-            return cy.get(`#root div:nth-child(${index}) > div:nth-child(2) > button.text-black`).click();
+            return cy.contains(`div:nth-child(${index}) > div:nth-child(2) > button`, 'ON').click();
+        } else {
+            return cy.contains(`div:nth-child(${index}) > div:nth-child(2) > button`, 'OFF').click();
         }
     }
 }

@@ -1,5 +1,12 @@
-import { useState } from 'react';
+import { DndContext, DragEndEvent, closestCenter } from '@dnd-kit/core';
+import { SortablePlayer } from './SortablePlayer';
 import { useTextes } from '../../../TextContext';
+
+import {
+  SortableContext,
+  arrayMove,
+  verticalListSortingStrategy
+} from '@dnd-kit/sortable';
 
 import {
   PlayersManagerProps
@@ -7,9 +14,6 @@ import {
 
 const PlayersManager = ({ players, setPlayers, rolesPool }: PlayersManagerProps) => {
   const { textes } = useTextes();
-
-  const [seatA, setSeatA] = useState(-1);
-  const [seatB, setSeatB] = useState(-1);
 
   function uid(prefix = 'id') {
     return prefix + Math.random().toString(36).slice(2, 9);
@@ -71,22 +75,22 @@ const PlayersManager = ({ players, setPlayers, rolesPool }: PlayersManagerProps)
     return updatedPool;
   }
 
-  function swapPlayers(seatA, seatB) {
-    setPlayers(prev => {
-      const newPlayers = [...prev];
-
-      const indexA = newPlayers.findIndex(p => p.seat === seatA);
-      const indexB = newPlayers.findIndex(p => p.seat === seatB);
-
-      if (indexA === -1 || indexB === -1) return prev;
-
-      const tempSeat = newPlayers[indexA].seat;
-      newPlayers[indexA].seat = newPlayers[indexB].seat;
-      newPlayers[indexB].seat = tempSeat;
-
-      return newPlayers.sort((a, b) => a.seat - b.seat);
-    });
+  function updateSeats() {
+    setPlayers((s) => s.map((p, index) => ({ ...p, seat: index + 1 })));
   }
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+
+    if (over && active.id !== over.id) {
+      setPlayers((items) => {
+        const oldIndex = items.findIndex((item) => item.id === active.id);
+        const newIndex = items.findIndex((item) => item.id === over.id);
+        return arrayMove(items, oldIndex, newIndex);
+      });
+      updateSeats();
+    }
+  };
 
   return (
     <div className='bg-gray-200 p-4 rounded-lg mb-4'>
@@ -94,91 +98,42 @@ const PlayersManager = ({ players, setPlayers, rolesPool }: PlayersManagerProps)
       <p className='italic text-gray-600 mb-4'>{textes.common.playersManager.description}</p>
       <div className='mt-3 space-y-2'>
 
-        {players.map((p) => (
-          <div
-            key={p.id}
-            className={`p-2 rounded flex flex-wrap items-center justify-between gap-2 ${p.alive ? 'bg-white' : 'bg-red-50 opacity-80'
-              }`}
+        <DndContext
+          collisionDetection={closestCenter}
+          onDragEnd={handleDragEnd}
+        >
+          <SortableContext
+            items={players.map(p => p.id)}
+            strategy={verticalListSortingStrategy}
           >
-            <div className='flex flex-wrap items-center gap-2 sm:gap-3 min-w-0 w-full'>
-              <div className='w-16 text-sm text-gray-500 flex-shrink-0'>
-                {textes.common.playersManager.seat} #{p.seat}
-              </div>
-
-              <input
-                value={p.name}
-                onChange={(e) => updatePlayer(p.id, { name: e.target.value })}
-                placeholder={textes.common.playersManager.playerName}
-                className='border rounded px-2 py-1 flex-1 min-w-[160px] max-w-[250px] outline-none focus:ring-1 focus:ring-blue-500'
-              />
-
-              <select
-                value={p.role || ''}
-                onChange={(e) => updatePlayer(p.id, { role: e.target.value })}
-                className='border rounded px-2 py-1 flex-1 min-w-[140px] max-w-[200px] bg-white'
-              >
-                <option value=''>({textes.common.playersManager.noRole})</option>
-                {getRolesPoolWithoutRolesAlreadyChosen().map(role => {
-                  const isSelectedValue = role.id === p.role;
-                  return (
-                    <option
-                      key={role.id}
-                      value={role.id}
-                      disabled={role.quantity === 0 && !isSelectedValue}
-                    >
-                      {role.name} ({role.quantity})
-                    </option>
-                  );
-                })}
-              </select>
-
-              <button
-                className='sm:ml-auto px-3 py-1 border rounded text-red-600 hover:bg-red-200 transition-colors flex-shrink-0'
-                onClick={() => removePlayer(p.id)}
-              >
-                {textes.common.playersManager.remove}
-              </button>
+            <div className="flex flex-col">
+              {players.map((p) => (
+                <SortablePlayer
+                  key={p.id}
+                  p={p}
+                  updatePlayer={updatePlayer}
+                  getRolesPoolWithoutRolesAlreadyChosen={getRolesPoolWithoutRolesAlreadyChosen}
+                  removePlayer={removePlayer}
+                />
+              ))}
             </div>
-          </div>
-        ))}
+          </SortableContext>
+        </DndContext>
       </div>
 
       <div className='flex flex-wrap gap-2 mt-2'>
         <div className='flex flex-wrap gap-2 mt-2'>
           <button
-            className='px-2 py-1 bg-blue-600 text-white rounded'
+            className='px-2 py-1 bg-blue-600 text-white rounded hover:bg-blue-800 transition-colors'
             onClick={() => addPlayer('')}
           >
             {textes.common.playersManager.addPlayer}
           </button>
           <button
-            className='px-2 py-1 bg-blue-600 text-white rounded'
+            className='px-2 py-1 bg-blue-600 text-white rounded hover:bg-blue-800 transition-colors'
             onClick={randomizeRoles}
           >
             {textes.common.playersManager.randomizeRoles}
-          </button>
-        </div>
-
-        <div className='flex flex-wrap gap-2 mt-2'>
-          <input
-            type='number'
-            min='1'
-            placeholder={textes.common.playersManager.seat + ' A'}
-            onChange={(e) => setSeatA(parseInt(e.target.value, 10))}
-            className='border px-2 py-1 rounded w-24'
-          />
-          <input
-            type='number'
-            min='1'
-            placeholder={textes.common.playersManager.seat + ' B'}
-            onChange={(e) => setSeatB(parseInt(e.target.value, 10))}
-            className='border px-2 py-1 rounded w-24'
-          />
-          <button
-            className='px-3 py-1 bg-purple-600 text-white rounded'
-            onClick={() => swapPlayers(seatA, seatB)}
-          >
-            {textes.common.playersManager.swap}
           </button>
         </div>
       </div>

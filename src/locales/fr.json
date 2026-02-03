@@ -22,7 +22,7 @@
     "draw": "Egalité, tout le monde est mort",
     "reveal_players": "Voici les rôles qu'avaient chaque joueur durant la partie",
     "restartChrono": "Relancer le compteur",
-    "numberOfRolesNeededInPool": "Nombre de rôles total requis dans la réserve : ",
+    "numberOfRolesNeededInPool": "Nombre de rôles total minimum requis dans la réserve : ",
     "numberOfRolesForPlayers": "rôles, un pour chaque joueur",
     "configPage": {
       "alertTextReset": "Réinitialiser la configuration ? Cela va enlever tous les joueurs et la reserve de rôles.",
@@ -54,6 +54,7 @@
       "textAlert1": "Nombre de",
       "textAlert2": "maximum atteint",
       "textAlert3": "2 villageois ajoutés pour satisfaire les besoins du rôle du voleur",
+      "textAlert4": "Il faut au moins 3 joueurs pour obtenir une configuration valide",
       "village": "Village",
       "werewolves": "Loups-Garous",
       "others": "Autres",
@@ -69,8 +70,7 @@
       "noRole": "Aucun rôle",
       "remove": "Supprimer",
       "addPlayer": "Ajouter un joueur",
-      "randomizeRoles": "Distribuer les rôles",
-      "swap": "Échanger"
+      "randomizeRoles": "Distribuer les rôles"
     },
     "optionsManager": {
       "title": "Gestion des options de la partie",
