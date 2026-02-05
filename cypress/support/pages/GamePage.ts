@@ -85,12 +85,12 @@ class GamePage {
 
     // Chrono
     assertChronometerIsPresent() {
-        return cy.get('#root button:nth-child(1)').should('have.text', 'Relancer le compteur')
-            && cy.contains('#root button:nth-child(2)', 'Passer directement au vote').should('exist');
+        return cy.get('#root button.border-gray-700:nth-child(1)').should('have.text', 'Relancer le compteur')
+            && cy.contains('#root button.border-gray-700:nth-child(2)', 'Passer directement au vote').should('exist');
     }
 
     chronometerNextPhaseButton() {
-        return cy.get('#root button:nth-child(2)');
+        return cy.get('#root button.border-gray-700:nth-child(2)');
     }
 }
 

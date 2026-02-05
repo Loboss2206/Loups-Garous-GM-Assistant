@@ -8,6 +8,7 @@
     "notGoodNumberOfRoles": "Le nombre de rôles n'est pas adapté au nombre de joueurs"
   },
   "common": {
+    "player": "Joueur",
     "validateButton": "Valider",
     "nextButton": "Passer à la suite",
     "restartButton": "Refaire une partie",
@@ -32,6 +33,11 @@
       "resetButton": "Réinitialiser Configuration",
       "startButton": "Commencer la partie",
       "footer": "Conçu pour une assistance rapide du meneur de jeu — ajoutez des rôles et des règles selon vos préférences."
+    },
+    "menu": {
+      "howToPlay": "Comment jouer",
+      "changeLanguage": "Changer de langue",
+      "reportIssue": "Signaler un problème"
     },
     "gamePage": {
       "day": "Jour",
@@ -59,7 +65,14 @@
       "werewolves": "Loups-Garous",
       "others": "Autres",
       "clear": "Effacer",
-      "loadPreset": "Configuration classique"
+      "loadPreset": "Configuration classique",
+      "inputModal": {
+        "title": "Nombre de joueurs",
+        "errorNumberNotValid": "Veuillez entrer un nombre valide.",
+        "errorNumberTooLow": "Le minimum est ",
+        "cancel": "Annuler",
+        "confirm": "Confirmer"
+      }
     },
     "playersManager": {
       "title": "Gestion des joueurs",

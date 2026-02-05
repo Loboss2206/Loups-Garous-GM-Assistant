@@ -1,7 +1,15 @@
+import NumberInputModal from '../UI/NumberInputModal';
 import ToolTip from '../UI/ToolTip';
 import { RolesPoolProps } from '../../types/props/components/RolesPoolProps';
-import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { useTextes } from '../../../TextContext';
+
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState
+} from 'react';
 
 import {
   CUPID_ID,
@@ -21,12 +29,14 @@ import {
   useRolesDefinitions
 } from '../../../constants';
 
-function RolesPoolComponent({ rolesPool, setRolesPool, setAlert, players, setPlayers, getTextNeededRoles, getNumberNeededRoles }: RolesPoolProps, ref) {
+function RolesPoolComponent({ rolesPool, setRolesPool, setAlert, players, setPlayers, getTextNeededRoles, getNumberNeededRoles, completePlayersForClassicPreset }: RolesPoolProps, ref) {
   const { textes } = useTextes();
   const ROLES_DEFINITIONS = useRolesDefinitions();
   const prevRolesPoolRef = useRef(rolesPool);
   const ignoreNextChangeRef = useRef(false);
   const ignoreNextAlertRef = useRef(false);
+
+  const [showPlayerCountModal, setShowPlayerCountModal] = useState(false);
 
   const selectedRoles = rolesPool.reduce(
     (total, r) => total + (r.quantity ?? 0),
@@ -142,19 +152,26 @@ function RolesPoolComponent({ rolesPool, setRolesPool, setAlert, players, setPla
   }
 
   function fillWithClassicPreset() {
-    runSilently(() => {
-      switch (players.length) {
-        case 0:
-        case 1:
-        case 2:
-          setAlert({
-            message: textes.common.rolespool.textAlert4,
-            type: 'warning',
-            duration: 3000,
-            onClose: () => setAlert(undefined)
-          });
-          break;
+    setShowPlayerCountModal(true);
+  }
 
+  function handlePlayerCountConfirm(numPlayers: number) {
+    setShowPlayerCountModal(false);
+
+    if (numPlayers < 3) {
+      setAlert({
+        message: textes.common.rolespool.textAlert4,
+        type: 'warning',
+        duration: 3000,
+        onClose: () => setAlert(undefined)
+      });
+      return;
+    }
+
+    completePlayersForClassicPreset(numPlayers);
+
+    runSilently(() => {
+      switch (numPlayers) {
         case 3:
           fillRolesPool([WEREWOLF_ID, SEER_ID, WITCH_ID]);
           break;
@@ -180,9 +197,7 @@ function RolesPoolComponent({ rolesPool, setRolesPool, setAlert, players, setPla
             WEREWOLF_ID, SEER_ID, WITCH_ID, CUPID_ID, HUNTER_ID, LITTLE_GIRL_ID, THIEF_ID, WEREWOLF_ID
           ];
 
-          const totalPlayers = players.length;
-
-          const extraSlots = totalPlayers - baseRoles.length;
+          const extraSlots = numPlayers - baseRoles.length;
 
           if (extraSlots <= 0) {
             fillRolesPool(baseRoles);
@@ -201,7 +216,7 @@ function RolesPoolComponent({ rolesPool, setRolesPool, setAlert, players, setPla
           break;
         }
       }
-    })
+    });
   }
 
   function runSilently(action) {
@@ -378,7 +393,16 @@ function RolesPoolComponent({ rolesPool, setRolesPool, setAlert, players, setPla
         <button className='px-2 py-1 bg-red-600 text-white rounded hover:bg-red-800 transition-colors' onClick={clearRolesPool}>{textes.common.rolespool.clear}</button>
         <button className='px-2 py-1 bg-blue-600 text-white rounded hover:bg-blue-800 transition-colors' onClick={fillWithClassicPreset}>{textes.common.rolespool.loadPreset}</button>
       </div>
-    </div >
+
+      <NumberInputModal
+        isOpen={showPlayerCountModal}
+        onClose={() => setShowPlayerCountModal(false)}
+        onConfirm={handlePlayerCountConfirm}
+        title={textes.common.rolespool.inputModal.title}
+        placeholder="Ex: 8"
+        min={3}
+      />
+    </div>
   );
 }
 

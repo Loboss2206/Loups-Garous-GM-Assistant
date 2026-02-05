@@ -13,6 +13,11 @@ class ConfigPage {
         return cy.contains('#root button', 'Configuration classique');
     }
 
+    enterNumberOfPlayers(num: number) {
+        cy.get('input[placeholder="Ex: 8"]').clear().type(num.toString());
+        cy.contains('button', 'Confirmer').click();
+    }
+
     addRoleInPool(roleName: string) {
         cy.contains('button', roleName).click();
     }

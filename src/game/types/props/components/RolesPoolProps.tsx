@@ -10,4 +10,5 @@ export interface RolesPoolProps {
     setAlert: React.Dispatch<React.SetStateAction<AlertProps | undefined>>;
     getTextNeededRoles: () => string;
     getNumberNeededRoles: () => number;
+    completePlayersForClassicPreset: (numPlayers: number) => void;
 }

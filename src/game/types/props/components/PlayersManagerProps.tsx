@@ -5,4 +5,5 @@ export interface PlayersManagerProps {
     players: Player[];
     setPlayers: React.Dispatch<React.SetStateAction<Player[]>>;
     rolesPool: Role[];
+    addPlayer: (name: string) => void;
 }

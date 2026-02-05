@@ -62,6 +62,7 @@ function ConfigPage() {
 
   function startGame() {
     if (isConfigValid()) {
+      setAlert(undefined);
       setConfirmData({
         message: textes.common.configPage.alertTextStart,
         onConfirm: () => {
@@ -76,6 +77,27 @@ function ConfigPage() {
           setConfirmData(undefined);
         }
       });
+    }
+  }
+
+  function uid(prefix = 'id') {
+    return prefix + Math.random().toString(36).slice(2, 9);
+  }
+
+  function addPlayer(name = '') {
+    setPlayers((s) => {
+      const newPlayers = [...s, { id: uid('p'), name, role: null, alive: true, lover: false }];
+      return newPlayers.map((p, index) => ({ ...p, seat: index + 1 }));
+    });
+  }
+
+  function completePlayersForClassicPreset(numberOfPlayers: number) {
+    const numberOfCurrentPlayers = players.length;
+    const playersToAdd = numberOfPlayers - numberOfCurrentPlayers;
+    if (playersToAdd > 0) {
+      for (let i = 0; i < playersToAdd; i++) {
+        addPlayer(`${textes.common.player} ${numberOfCurrentPlayers + i + 1}`);
+      }
     }
   }
 
@@ -145,26 +167,26 @@ function ConfigPage() {
     });
 
     if (numberWerewolves < 1) {
-      setAlert({ message: textes.errors.atLeast1Werewolf, type: 'error', duration: 3000, onClose: () => setAlert(undefined) });
+      setAlert({ message: textes.errors.atLeast1Werewolf, type: 'error', duration: 10000, onClose: () => setAlert(undefined) });
       return false;
     }
     if (numberPlayers <= 2) {
-      setAlert({ message: textes.errors.atLeast3Players, type: 'error', duration: 3000, onClose: () => setAlert(undefined) });
+      setAlert({ message: textes.errors.atLeast3Players, type: 'error', duration: 10000, onClose: () => setAlert(undefined) });
       return false;
     }
     if (isTherePlayersWithoutRole) {
-      setAlert({ message: textes.errors.allPlayersMustHaveRoles, type: 'error', duration: 3000, onClose: () => setAlert(undefined) });
+      setAlert({ message: textes.errors.allPlayersMustHaveRoles, type: 'error', duration: 10000, onClose: () => setAlert(undefined) });
       return false;
     }
     if (isTherePlayersWithoutName) {
-      setAlert({ message: textes.errors.allPlayersMustHaveNames, type: 'error', duration: 3000, onClose: () => setAlert(undefined) });
+      setAlert({ message: textes.errors.allPlayersMustHaveNames, type: 'error', duration: 10000, onClose: () => setAlert(undefined) });
       return false;
     }
     if (hasDuplicateNames) {
-      setAlert({ message: textes.errors.somePlayersHaveSameName, type: 'error', duration: 3000, onClose: () => setAlert(undefined) });
+      setAlert({ message: textes.errors.somePlayersHaveSameName, type: 'error', duration: 10000, onClose: () => setAlert(undefined) });
       return false;
     }
-    if (neededRolesNumber != realRolesNumber) {
+    if (neededRolesNumber > realRolesNumber) {
       setAlert({
         message: (
           <div className='space-y-1'>
@@ -185,7 +207,7 @@ function ConfigPage() {
           </div>
         ),
         type: 'error',
-        duration: 3000,
+        duration: 10000,
         onClose: () => setAlert(undefined),
       });
 
@@ -197,13 +219,13 @@ function ConfigPage() {
 
   return (
     <div className='min-h-screen bg-gray-50 sm:p-6'>
-      <div className='max-w-6xl mx-auto bg-white sm:rounded-2xl shadow p-6 grid gap-6 2xl:grid-cols-3'>
+      <div className='max-w-6xl mx-auto sm:rounded-2xl shadow p-6 grid gap-6 2xl:grid-cols-3'>
         <div className='2xl:col-span-2'>
           <h1 className='text-2xl font-bold mb-2'>{textes.common.configPage.header1}</h1>
           <p className='text-sm text-gray-600 mb-4'>{textes.common.configPage.header2}</p>
 
-          <RolesPool rolesPool={rolesPool} setRolesPool={setRolesPool} players={players} setPlayers={setPlayers} setAlert={setAlert} getTextNeededRoles={getTextNeededRoles} getNumberNeededRoles={getNumberNeededRoles} ref={rolesPoolRef} />
-          <PlayersManager players={players} setPlayers={setPlayers} rolesPool={rolesPool} />
+          <RolesPool rolesPool={rolesPool} setRolesPool={setRolesPool} players={players} setPlayers={setPlayers} setAlert={setAlert} getTextNeededRoles={getTextNeededRoles} getNumberNeededRoles={getNumberNeededRoles} completePlayersForClassicPreset={completePlayersForClassicPreset} ref={rolesPoolRef} />
+          <PlayersManager players={players} setPlayers={setPlayers} rolesPool={rolesPool} addPlayer={addPlayer} />
           <OptionsManager options={options} setOptions={setOptions}></OptionsManager>
 
 

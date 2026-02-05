@@ -1,6 +1,6 @@
-import React, { ReactNode, createContext, useContext, useState } from 'react';
 import en from './locales/en.json';
 import fr from './locales/fr.json';
+import { ReactNode, createContext, useContext, useState } from 'react';
 
 type Translations = typeof fr;
 
@@ -27,10 +27,18 @@ interface TextProviderProps {
 }
 
 export const TextProvider = ({ children }: TextProviderProps) => {
-  const [lang, setLang] = useState<keyof typeof languages>('fr');
+  const [lang, setLang] = useState<keyof typeof languages>(() => {
+    const saved = localStorage.getItem('app_lang');
+    if (saved && languages[saved]) return saved as keyof typeof languages;
+
+    return 'fr';
+  });
 
   const switchLang = (newLang: keyof typeof languages) => {
-    if (languages[newLang]) setLang(newLang);
+    if (languages[newLang]) {
+      setLang(newLang);
+      localStorage.setItem('app_lang', newLang);
+    }
   };
 
   const textes = languages[lang];

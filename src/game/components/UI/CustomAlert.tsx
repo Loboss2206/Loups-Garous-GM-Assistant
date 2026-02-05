@@ -24,11 +24,12 @@ export default function CustomAlert({ message, type = 'info', onClose, duration 
         className={`border-l-4 p-4 rounded shadow-lg ${colors[type]} max-w-lg`}
         role='alert'
       >
-        <div className='flex justify-between items-center'>
+        <div className='flex justify-between items-start'>
           <div>{message}</div>
           {onClose && (
             <button
               className='ml-4 text-lg font-bold leading-none focus:outline-none'
+              aria-label='Close'
               onClick={onClose}
             >
               ×

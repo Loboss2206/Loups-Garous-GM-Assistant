@@ -12,19 +12,8 @@ import {
   PlayersManagerProps
 } from '../../types/props/components/PlayersManagerProps';
 
-const PlayersManager = ({ players, setPlayers, rolesPool }: PlayersManagerProps) => {
+const PlayersManager = ({ players, setPlayers, rolesPool, addPlayer }: PlayersManagerProps) => {
   const { textes } = useTextes();
-
-  function uid(prefix = 'id') {
-    return prefix + Math.random().toString(36).slice(2, 9);
-  }
-
-  function addPlayer(name = '') {
-    setPlayers((s) => {
-      const newPlayers = [...s, { id: uid('p'), name, role: null, alive: true, lover: false }];
-      return newPlayers.map((p, index) => ({ ...p, seat: index + 1 }));
-    });
-  }
 
   function removePlayer(id) {
     setPlayers((s) => {
@@ -36,7 +25,6 @@ const PlayersManager = ({ players, setPlayers, rolesPool }: PlayersManagerProps)
   function updatePlayer(id, patch) {
     setPlayers((s) => s.map((p) => (p.id === id ? { ...p, ...patch } : p)));
   }
-
 
   function randomizeRoles() {
     const pool: string[] = [];
@@ -123,6 +111,7 @@ const PlayersManager = ({ players, setPlayers, rolesPool }: PlayersManagerProps)
 
       <div className='flex flex-wrap gap-2 mt-2'>
         <div className='flex flex-wrap gap-2 mt-2'>
+          <button className='px-2 py-1 bg-red-600 text-white rounded hover:bg-red-800 transition-colors' onClick={() => setPlayers([])}>{textes.common.rolespool.clear}</button>
           <button
             className='px-2 py-1 bg-blue-600 text-white rounded hover:bg-blue-800 transition-colors'
             onClick={() => addPlayer('')}

@@ -1,17 +1,12 @@
 import { CSS } from '@dnd-kit/utilities';
-import { Player } from '../../types/Player';
-import { Role } from '../../types/Role';
 import { useSortable } from '@dnd-kit/sortable';
 import { useTextes } from '../../../TextContext';
 
-interface Props {
-    p: Player;
-    updatePlayer: (id: string, data: Partial<Player>) => void;
-    getRolesPoolWithoutRolesAlreadyChosen: () => Role[];
-    removePlayer: (id: string) => void;
-}
+import {
+    SortablePlayerProps
+} from '../../types/props/components/SortablePlayerProps';
 
-export function SortablePlayer({ p, updatePlayer, getRolesPoolWithoutRolesAlreadyChosen, removePlayer }: Props) {
+export function SortablePlayer({ p, updatePlayer, getRolesPoolWithoutRolesAlreadyChosen, removePlayer }: SortablePlayerProps) {
     const { textes } = useTextes();
 
     const {

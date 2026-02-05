@@ -8,6 +8,7 @@
         "notGoodNumberOfRoles": "The number of roles does not match the number of players"
     },
     "common": {
+        "player": "Player",
         "validateButton": "Validate",
         "nextButton": "Next",
         "restartButton": "Restart Game",
@@ -32,6 +33,11 @@
             "resetButton": "Reset Configuration",
             "startButton": "Start Game",
             "footer": "Designed for fast Game Master assistance — add roles and rules according to your preferences."
+        },
+        "menu": {
+            "howToPlay": "How to Play",
+            "changeLanguage": "Change Language",
+            "reportIssue": "Report an Issue"
         },
         "gamePage": {
             "day": "Day",
@@ -59,7 +65,14 @@
             "werewolves": "Werewolves",
             "others": "Others",
             "clear": "Clear",
-            "loadPreset": "Classic Setup"
+            "loadPreset": "Classic Setup",
+            "inputModal": {
+                "title": "Enter the number of players for the configuration you want to load",
+                "errorNumberNotValid": "Please enter a valid number.",
+                "errorNumberTooLow": "The minimum is ",
+                "cancel": "Cancel",
+                "confirm": "Confirm"
+            }
         },
         "playersManager": {
             "title": "Player Management",

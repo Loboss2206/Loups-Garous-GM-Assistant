@@ -30,8 +30,8 @@ jobs:
 
   cypress-run:
     runs-on: ubuntu-24.04
-    needs: changes
-    if: needs.changes.outputs.src == 'true' || needs.changes.outputs.cypress == 'true'
+    needs: check-changes
+    if: needs.check-changes.outputs.src == 'true' || needs.check-changes.outputs.cypress == 'true'
     steps:
       - uses: actions/checkout@v4
       - name: Run Cypress Tests
@@ -53,10 +53,10 @@ jobs:
 
   build-and-push:
     runs-on: ubuntu-24.04
-    needs: [changes, cypress-run]
+    needs: [check-changes, cypress-run]
     if: |
-      github.ref == 'refs/heads/main' && 
-      needs.changes.outputs.src == 'true'
+      github.ref == 'refs/heads/main' &&
+      needs.check-changes.outputs.src == 'true'
     steps:
       - uses: actions/checkout@v4
       - name: Login to Docker Hub

@@ -41,6 +41,7 @@ describe('Werewolves - basic short games', () => {
 
     // Roles distribution
     configPage.rolesButton().click();
+    configPage.enterNumberOfPlayers(4);
     configPage.setRoleForPlayer('John', 'werewolf');
     configPage.setRoleForPlayer('Jack', 'witch');
     configPage.setRoleForPlayer('Jim', 'seer');

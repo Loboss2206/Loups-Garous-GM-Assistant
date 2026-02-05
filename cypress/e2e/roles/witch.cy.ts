@@ -435,11 +435,9 @@ describe('Werewolves - witch behavior when no wolf victim', () => {
         // The witch can't save because there is no wolf victim
         gamePage.assertWitchCannotSave('Personne à sauver ce tour-ci');
         gamePage.assertWitchCanPoison();
-        cy.wait(1000);
 
         gamePage.witchDontPoisonButton();
 
-        cy.wait(1000);
         gamePage.nextPhaseButton().click();
 
         // Phase : Day
