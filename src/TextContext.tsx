@@ -1,6 +1,6 @@
+import { ReactNode, createContext, useContext, useState } from 'react';
 import en from './locales/en.json';
 import fr from './locales/fr.json';
-import { ReactNode, createContext, useContext, useState } from 'react';
 
 type Translations = typeof fr;
 

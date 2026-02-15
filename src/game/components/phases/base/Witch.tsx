@@ -1,9 +1,9 @@
-import ChoiceDisplay from '../../UI/ChoiceDisplay';
-import ValidateButton from '../../UI/ValidateButton';
-import { Player } from '../../../types/Player';
-import { WitchProps } from '../../../types/props/phases/WitchProps';
 import { useEffect, useState } from 'react';
 import { useTextes } from '../../../../TextContext';
+import { Player } from '../../../types/Player';
+import { WitchProps } from '../../../types/props/phases/WitchProps';
+import ChoiceDisplay from '../../UI/ChoiceDisplay';
+import ValidateButton from '../../UI/ValidateButton';
 
 import {
     OPTION_WITCH_2_POTIONS_ID,

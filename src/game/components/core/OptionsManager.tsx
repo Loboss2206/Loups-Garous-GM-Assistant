@@ -1,7 +1,7 @@
-import ToolTip from '../UI/ToolTip';
 import { useEffect } from 'react';
 import { useOptionsDefinitions } from '../../../constants';
 import { useTextes } from '../../../TextContext';
+import ToolTip from '../UI/ToolTip';
 
 import {
   OptionsManagerProps

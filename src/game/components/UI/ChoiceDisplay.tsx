@@ -1,5 +1,5 @@
-import { getItemDisplay } from '../../utils/players';
 import { useRolesDefinitions } from '../../../constants';
+import { getItemDisplay } from '../../utils/players';
 
 import {
     ChoiceDisplayProps

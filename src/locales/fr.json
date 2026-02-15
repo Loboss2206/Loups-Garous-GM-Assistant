@@ -99,6 +99,10 @@
       "villageCanVoteNobody": {
         "title": "Le village peut ne voter personne à certains tours.",
         "description": "Si désactivé : un mort est obligatoire à chaque vote du village."
+      },
+      "thiefChangeEveryNight": {
+        "title": "Variante du voleur : changement chaque nuit",
+        "description": "Si activé : chaque nuit, le voleur échange son rôle avec un rôle non distribué, transmettant le pouvoir au joueur volé."
       }
     }
   },

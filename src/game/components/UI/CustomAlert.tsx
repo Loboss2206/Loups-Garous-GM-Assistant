@@ -1,5 +1,5 @@
-import { AlertProps } from '../../types/props/components/AlertProps';
 import { useEffect } from 'react';
+import { AlertProps } from '../../types/props/components/AlertProps';
 
 export default function CustomAlert({ message, type = 'info', onClose, duration }: AlertProps) {
   useEffect(() => {

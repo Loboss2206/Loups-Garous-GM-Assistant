@@ -1,34 +1,33 @@
+import { useEffect, useRef, useState } from 'react';
 import Cupidon from '../game/components/phases/base/Cupid';
-import CustomAlert from '../game/components/UI/CustomAlert';
-import EventLogger from '../game/components/UI/EventLogger';
 import Hunter from '../game/components/phases/base/Hunter';
-import Mayor from '../game/components/phases/common/Mayor';
-import PassivePhase from '../game/components/phases/common/PassivePhase';
 import Seer from '../game/components/phases/base/Seer';
 import Thief from '../game/components/phases/base/Thief';
-import Vote from '../game/components/phases/common/Vote';
 import Werewolf from '../game/components/phases/base/Werewolf';
 import Witch from '../game/components/phases/base/Witch';
+import Mayor from '../game/components/phases/common/Mayor';
+import PassivePhase from '../game/components/phases/common/PassivePhase';
+import Vote from '../game/components/phases/common/Vote';
+import CustomAlert from '../game/components/UI/CustomAlert';
+import EventLogger from '../game/components/UI/EventLogger';
 import { AbilitiesUsed } from '../game/types/AbiilitiesUsed';
-import { AlertProps } from '../game/types/props/components/AlertProps';
 import { Event } from '../game/types/Event';
 import { Option } from '../game/types/Option';
 import { Phases } from '../game/types/Phases';
 import { Player } from '../game/types/Player';
+import { AlertProps } from '../game/types/props/components/AlertProps';
 import { Role } from '../game/types/Role';
 import { SpecialPhases } from '../game/types/SpecialPhases';
-import { useEffect, useRef, useState } from 'react';
 import { useTextes } from '../TextContext';
 
 import {
   CUPID_ID,
   HUNTER_ID,
   MAYOR_EMOJI,
+  OPTION_THIEF_CHANGE_EVERY_NIGHT_ID,
   OPTION_VOTE_MAYOR_DEAD_ID,
-  OTHER_TEAM,
   SEER_ID,
   THIEF_ID,
-  VILLAGE_TEAM,
   WEREWOLF_ID,
   WEREWOLVES_TEAM,
   WITCH_ID,
@@ -203,8 +202,6 @@ function GamePage() {
     const alivePlayersNumber = alivePlayers.length;
     const loversNumber = getLovers(alivePlayers).length;
     const wereWolvesNumber = getNumberOfPlayersInTeam(alivePlayers, WEREWOLVES_TEAM, ROLES_DEFINITIONS);
-    const villagersNumber = getNumberOfPlayersInTeam(alivePlayers, VILLAGE_TEAM, ROLES_DEFINITIONS);
-    const neutralNumber = getNumberOfPlayersInTeam(alivePlayers, OTHER_TEAM, ROLES_DEFINITIONS);
 
     // Draw
     if (alivePlayersNumber === 0) {
@@ -219,13 +216,13 @@ function GamePage() {
     }
 
     // Village won
-    if (wereWolvesNumber === 0 && neutralNumber === 0 && alivePlayersNumber > 0) {
+    if (wereWolvesNumber === 0 && alivePlayersNumber > 0) {
       setCurrentSpecialPhase(SpecialPhases.VILLAGE_WON);
       return true;
     }
 
     // Werewolves won
-    if ((villagersNumber + neutralNumber) <= wereWolvesNumber) {
+    if ((alivePlayersNumber - wereWolvesNumber) <= wereWolvesNumber) {
       setCurrentSpecialPhase(SpecialPhases.WEREWOLVES_WON);
       return true;
     }
@@ -249,6 +246,7 @@ function GamePage() {
 
   function shouldSkipPhase(phase, players) {
     const aliveRoles = getAliveRoles(players);
+    const thiefChangeEveryNight = options.find(o => o.id === OPTION_THIEF_CHANGE_EVERY_NIGHT_ID) ?? OPTIONS_DEFINITIONS.find(o => o.id === OPTION_THIEF_CHANGE_EVERY_NIGHT_ID)?.enabled;
 
     const phaseRoleMap = {
       cupid: CUPID_ID,
@@ -260,12 +258,12 @@ function GamePage() {
     };
 
     const onlyDayOne = [
-      Phases.THIEF,
+      !thiefChangeEveryNight ? Phases.THIEF : null,
       Phases.CUPID,
       Phases.LOVERS,
       Phases.LITTLE_DISCUSSION,
       Phases.MAYOR
-    ]
+    ].filter(Boolean);
 
     if (numberDay != 1 && onlyDayOne.includes(phase)) return true;
 
@@ -520,6 +518,7 @@ function GamePage() {
             setRolesPool={setRolesPool}
             addEvent={addEvent}
             nextPhase={nextPhase}
+            options={options}
           />
         )}
 

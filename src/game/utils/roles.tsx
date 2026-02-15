@@ -8,5 +8,3 @@ export function get2CardsForThief(rolesPool: Role[]) {
 
     return cardsToReturn;
 }
-
-

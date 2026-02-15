@@ -1,9 +1,9 @@
+import { useState } from 'react';
+import { useRolesDefinitions } from '../../../../constants';
+import { useTextes } from '../../../../TextContext';
+import { Player } from '../../../types/Player';
 import ChoiceDisplay from '../../UI/ChoiceDisplay';
 import ValidateButton from '../../UI/ValidateButton';
-import { Player } from '../../../types/Player';
-import { useRolesDefinitions } from '../../../../constants';
-import { useState } from 'react';
-import { useTextes } from '../../../../TextContext';
 
 import {
     getAlivePlayers,

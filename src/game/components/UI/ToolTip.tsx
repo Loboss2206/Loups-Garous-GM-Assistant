@@ -1,5 +1,5 @@
-import { ToolTipProps } from '../../types/props/components/ToolTipProps';
 import { useState } from 'react';
+import { ToolTipProps } from '../../types/props/components/ToolTipProps';
 
 export default function ToolTip({ content }: ToolTipProps) {
     const [tooltipAlign, setTooltipAlign] = useState('left-1/2 -translate-x-1/2');

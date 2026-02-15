@@ -1,6 +1,6 @@
 import { DndContext, DragEndEvent, closestCenter } from '@dnd-kit/core';
-import { SortablePlayer } from './SortablePlayer';
 import { useTextes } from '../../../TextContext';
+import { SortablePlayer } from './SortablePlayer';
 
 import {
   SortableContext,

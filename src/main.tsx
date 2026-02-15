@@ -1,6 +1,6 @@
-import './index.css';
-import App from './App';
 import ReactDOM from 'react-dom/client';
+import App from './App';
+import './index.css';
 import { TextProvider } from './TextContext';
 
 const rootElement = document.getElementById('root');

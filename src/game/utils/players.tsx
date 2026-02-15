@@ -37,7 +37,7 @@ function isPlayer(item: Player | Role): item is Player {
 export function getItemDisplay(item: Player | Role, roles: Role[]) {
     if (item && isPlayer(item)) {
         const [role] = roles.filter((r) => r.id === item.role);
-        return `${role.emoji} ${item.name} ${item.lover ? HEART_EMOJI : ''}`;
+        return `${role.emoji} (${getRoleName(item.role, roles)}) ${item.name} ${item.lover ? HEART_EMOJI : ''}`;
     }
     return item.name;
 }

@@ -1,17 +1,17 @@
+import { useEffect, useRef, useState } from 'react';
+import { useTextes } from '../TextContext';
+import { WEREWOLVES_TEAM, useRolesDefinitions } from '../constants';
 import CustomAlert from '../game/components/UI/CustomAlert';
 import CustomConfirm from '../game/components/UI/CustomConfirm';
 import OptionsManager from '../game/components/core/OptionsManager';
 import PlayersManager from '../game/components/core/PlayersManager';
 import RolesPool from '../game/components/core/RolesPool';
-import { AlertProps } from '../game/types/props/components/AlertProps';
 import { Option } from '../game/types/Option';
 import { Player } from '../game/types/Player';
 import { Role } from '../game/types/Role';
 import { RolesPoolRef } from '../game/types/RolesPoolRef';
-import { WEREWOLVES_TEAM, useRolesDefinitions } from '../constants';
+import { AlertProps } from '../game/types/props/components/AlertProps';
 import { getNumberOfPlayersInTeam } from '../game/utils/players';
-import { useEffect, useRef, useState } from 'react';
-import { useTextes } from '../TextContext';
 
 import {
   ConfirmDataProps

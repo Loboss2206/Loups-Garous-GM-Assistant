@@ -1,6 +1,6 @@
-import { AlertProps } from './AlertProps';
 import { Player } from '../../Player';
 import { Role } from '../../Role';
+import { AlertProps } from './AlertProps';
 
 export interface RolesPoolProps {
     players: Player[];

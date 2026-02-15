@@ -1,10 +1,10 @@
-import ChoiceDisplay from '../../UI/ChoiceDisplay';
-import ValidateButton from '../../UI/ValidateButton';
+import { useState } from 'react';
 import { CUPID_ID, useRolesDefinitions } from '../../../../constants';
+import { useTextes } from '../../../../TextContext';
 import { Player } from '../../../types/Player';
 import { getAlivePlayers, getPlayerDisplay } from '../../../utils/players';
-import { useState } from 'react';
-import { useTextes } from '../../../../TextContext';
+import ChoiceDisplay from '../../UI/ChoiceDisplay';
+import ValidateButton from '../../UI/ValidateButton';
 
 import {
     NeedToModifyPlayersProps

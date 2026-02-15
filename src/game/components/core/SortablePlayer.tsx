@@ -1,6 +1,8 @@
-import { CSS } from '@dnd-kit/utilities';
 import { useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { useRolesDefinitions } from '../../../constants';
 import { useTextes } from '../../../TextContext';
+import { getRoleName } from '../../utils/players';
 
 import {
     SortablePlayerProps
@@ -8,6 +10,7 @@ import {
 
 export function SortablePlayer({ p, updatePlayer, getRolesPoolWithoutRolesAlreadyChosen, removePlayer }: SortablePlayerProps) {
     const { textes } = useTextes();
+    const ROLES_DEFINITIONS = useRolesDefinitions();
 
     const {
         attributes,
@@ -62,7 +65,7 @@ export function SortablePlayer({ p, updatePlayer, getRolesPoolWithoutRolesAlread
                                     value={role.id}
                                     disabled={role.quantity === 0 && !isSelectedValue}
                                 >
-                                    {role.name} ({role.quantity})
+                                    {getRoleName(role.id, ROLES_DEFINITIONS)} ({role.quantity})
                                 </option>
                             );
                         })}

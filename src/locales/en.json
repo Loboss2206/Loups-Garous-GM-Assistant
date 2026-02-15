@@ -99,6 +99,10 @@
             "villageCanVoteNobody": {
                 "title": "The Village can vote for nobody on certain rounds.",
                 "description": "If disabled: A death is mandatory for every village vote."
+            },
+            "thiefChangeEveryNight": {
+                "title": "Thief variant: every night the current thief can change their role",
+                "description": "If enabled: every night, the thief swaps their role with an undistributed role, passing the power to the stolen player."
             }
         }
     },

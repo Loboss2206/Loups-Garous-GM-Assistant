@@ -1,7 +1,8 @@
+import { useTextes } from '../../../TextContext';
+import { RolesPoolProps } from '../../types/props/components/RolesPoolProps';
+import { getRoleName } from '../../utils/players';
 import NumberInputModal from '../UI/NumberInputModal';
 import ToolTip from '../UI/ToolTip';
-import { RolesPoolProps } from '../../types/props/components/RolesPoolProps';
-import { useTextes } from '../../../TextContext';
 
 import {
   forwardRef,
@@ -289,7 +290,7 @@ function RolesPoolComponent({ rolesPool, setRolesPool, setAlert, players, setPla
                       key={r.id}
                       className='flex items-center justify-between bg-green-50 p-2 rounded shadow-sm'
                     >
-                      <span className='font-medium'>{r.emoji}&nbsp;&nbsp;&nbsp;{r.name}</span>
+                      <span className='font-medium'>{r.emoji}&nbsp;&nbsp;&nbsp;{getRoleName(r.id, ROLES_DEFINITIONS)}</span>
                       <div className='flex items-center gap-2'>
                         <button
                           className='bg-green-200 px-2 rounded hover:bg-green-300'
@@ -327,7 +328,7 @@ function RolesPoolComponent({ rolesPool, setRolesPool, setAlert, players, setPla
                       key={r.id}
                       className='flex items-center justify-between bg-red-50 p-2 rounded shadow-sm'
                     >
-                      <span className='font-medium'>{r.emoji}&nbsp;&nbsp;&nbsp;{r.name}</span>
+                      <span className='font-medium'>{r.emoji}&nbsp;&nbsp;&nbsp;{getRoleName(r.id, ROLES_DEFINITIONS)}</span>
                       <div className='flex items-center gap-2'>
                         <button
                           className='bg-red-200 px-2 rounded hover:bg-red-300'
@@ -365,7 +366,7 @@ function RolesPoolComponent({ rolesPool, setRolesPool, setAlert, players, setPla
                       key={r.id}
                       className='flex items-center justify-between bg-purple-50 p-2 rounded shadow-sm'
                     >
-                      <span className='font-medium'>{r.emoji}&nbsp;&nbsp;&nbsp;{r.name}</span>
+                      <span className='font-medium'>{r.emoji}&nbsp;&nbsp;&nbsp;{getRoleName(r.id, ROLES_DEFINITIONS)}</span>
                       <div className='flex items-center gap-2'>
                         <button
                           className='bg-purple-200 px-2 rounded hover:bg-purple-300'

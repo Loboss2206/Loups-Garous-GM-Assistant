@@ -29,6 +29,7 @@ export const OTHER_TEAM_EMOJI = '🎭';
 export const OPTION_VOTE_MAYOR_DEAD_ID = 'newVoteWhenMayorDead';
 export const OPTION_WITCH_2_POTIONS_ID = 'witchCanUse2PotionSameNight';
 export const OPTION_VILLAGE_VOTE_NOBODY_ID = 'villageCanVoteNobody';
+export const OPTION_THIEF_CHANGE_EVERY_NIGHT_ID = 'thiefChangeEveryNight';
 
 export const useRolesDefinitions = (): Role[] => {
     const { textes } = useTextes();
@@ -51,7 +52,8 @@ export const useOptionsDefinitions = (): Option[] => {
     return [
         { id: OPTION_VOTE_MAYOR_DEAD_ID, name: textes.common.optionsManager.newVoteWhenMayorDead.title, description: textes.common.optionsManager.newVoteWhenMayorDead.description, enabled: false },
         { id: OPTION_WITCH_2_POTIONS_ID, name: textes.common.optionsManager.witchCanUse2PotionSameNight.title, description: textes.common.optionsManager.witchCanUse2PotionSameNight.description, enabled: false },
-        { id: OPTION_VILLAGE_VOTE_NOBODY_ID, name: textes.common.optionsManager.villageCanVoteNobody.title, description: textes.common.optionsManager.villageCanVoteNobody.description, enabled: true }
+        { id: OPTION_VILLAGE_VOTE_NOBODY_ID, name: textes.common.optionsManager.villageCanVoteNobody.title, description: textes.common.optionsManager.villageCanVoteNobody.description, enabled: true },
+        { id: OPTION_THIEF_CHANGE_EVERY_NIGHT_ID, name: textes.common.optionsManager.thiefChangeEveryNight.title, description: textes.common.optionsManager.thiefChangeEveryNight.description, enabled: false },
     ]
 };
 

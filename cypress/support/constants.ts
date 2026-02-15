@@ -33,3 +33,4 @@ export const GAME_END_DRAW_TEXT = 'Egalité, tout le monde est mort';
 export const VOTE_MAYOR_DEAD_OPTION_INDEX = 1;
 export const WITCH_2_POTIONS_OPTION_INDEX = 2;
 export const VILLAGE_CAN_VOTE_NOBODY_OPTION_INDEX = 3;
+export const THIEF_CHANGE_EVERY_NIGHT_OPTION_INDEX = 4;

@@ -1,5 +1,5 @@
-import { Event } from '../../types/Event';
 import { useTextes } from '../../../TextContext';
+import { Event } from '../../types/Event';
 
 const EventLogger = ({ events }: { events: Event[] }) => {
   const { textes } = useTextes();
